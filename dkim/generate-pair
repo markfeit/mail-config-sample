@@ -1,0 +1,33 @@
+#!/bin/sh -e
+#
+# Generate a DKIM key pair
+#
+# Usage: generate-pair DOMAIN SELECTOR BITS OUTPUT-DIR
+
+WORK=$(mktemp -d)
+
+cleanup()
+{
+    rm -rf "${WORK}"
+}
+trap cleanup EXIT
+
+
+# TODO: Error check args
+DOMAIN=$1
+SELECTOR=$2
+BITS=$3
+OUTDIR=$4
+
+
+opendkim-genkey \
+    --bits "${BITS}" \
+    --directory "${WORK}" \
+    --domain "${DOMAIN}" \
+    --selector "${SELECTOR}"
+
+
+for FILE in private txt
+do
+    mv "${WORK}/${SELECTOR}.${FILE}" "${OUTDIR}/${DOMAIN}-${SELECTOR}.${FILE}"
+done

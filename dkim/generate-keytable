@@ -1,0 +1,16 @@
+#!/bin/sh -e
+#
+# Generate a DKIM key table
+#
+# Usage: generate-keytable KEYS_DIR SELECTOR [ DOMAIN ... ]
+
+
+# TODO: Error check args
+KEYS_DIR=$1 && shift
+SELECTOR=$1 && shift
+
+for DOMAIN in "$@"
+do
+    echo "${SELECTOR}._domainkey.${DOMAIN}" \
+	"${DOMAIN}:${SELECTOR}:${KEYS_DIR}/${DOMAIN}-${SELECTOR}.private"
+done

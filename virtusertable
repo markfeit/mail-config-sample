@@ -1,0 +1,25 @@
+#
+# Virtual Users
+#
+
+# __DOMAIN1__ has no virtual users.
+
+# __DOMAIN2__
+
+postmaster@__DOMAIN2__			__SOME_USER__%3
+info@__DOMAIN2__			__SOME_USER__%3
+blort@__DOMAIN2__			__SOME_USER__%3
+foo@__DOMAIN2__				__SOME_USER__%3
+@__DOMAIN2__				error:nouser
+
+# __DOMAIN3__
+
+postmaster@__DOMAIN3__			__SOME_USER__%3
+info@__DOMAIN3__			__SOME_USER__%3
+__SOME_USER__@__DOMAIN3__		__SOME_USER__%3
+@__DOMAIN3__				error:nouser
+
+# __DOMAIN4__
+quux@__DOMAIN4__			__SOME_USER__%3
+@__DOMAIN4__				error:nouser
+

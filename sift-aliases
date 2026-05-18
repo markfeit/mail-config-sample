@@ -1,0 +1,44 @@
+#!/usr/bin/perl -w
+#
+# sift-aliases - Go through an alias list and combine duplicates
+#
+my $id_string = '__ID_STRING__';
+
+use strict;
+use Sys::Hostname;
+
+use Time::localtime;
+
+my $hostname = hostname();
+my $gen_info = "# Generated for $ENV{USER}\@$hostname\n"
+    . "# on " . ctime(time) . "# by $id_string\n#";
+print <<EOF
+#
+# Sifted Alias File
+#
+# THIS FILE IS AUTOMAGICALLY GENERATED -- DO NOT EDIT
+#
+$gen_info
+EOF
+    ;
+
+
+my %aliases = ();
+
+while (<>)
+{
+    s/#.*$//;
+
+    my ($alias, $addrs) = /^\s*([\w\-\.]+)\s*:\s*(.+)$/;
+    next unless ( (defined $alias) && (defined $addrs) );
+
+    foreach ( split /\s*,\s*/, $addrs )
+    {
+	$aliases{$alias}->{$_} = 1;
+    }
+}
+
+foreach (sort keys %aliases)
+{
+    print "$_: ", (join ", ", sort keys %{$aliases{$_}}), "\n";
+}

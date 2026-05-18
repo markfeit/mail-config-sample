@@ -1,0 +1,39 @@
+#!/usr/bin/perl -w
+#
+# build-genericstable - Build a generics table from the user list
+#
+my $id_string = '__ID_STRING__';
+
+use strict;
+use Sys::Hostname;
+use Time::localtime;
+
+my $hostname = hostname();
+my $gen_info = "# Generated for $ENV{USER}\@$hostname\n"
+    . "# on " . ctime(time) . "# by $id_string\n#";
+print <<EOF
+#
+# Generics Table from System Users
+#
+# THIS FILE IS AUTOMAGICALLY GENERATED -- DO NOT EDIT
+#
+$gen_info
+EOF
+    ;
+
+
+my @entry;
+while ( @entry = getpwent )
+{
+    my ($name, $passwd, $uid, $gid, $quota, $comment, $gcos, $home,
+	$shell) = @entry;
+
+    # Only include users who have home directories that live in /home*
+    next unless $home =~ m|^/home.*/$name$|;
+    next unless $gcos;
+
+    my $dotted_gcos = lc $gcos;
+    $dotted_gcos =~ s/[^a-z]+/./g;
+
+    printf "%s\t%s\n", $name, $dotted_gcos;
+}

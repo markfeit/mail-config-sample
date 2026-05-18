@@ -1,0 +1,10 @@
+#
+# OpenDKIM Signing Table
+#
+
+# THIS FILE WAS AUTOMATICALLY GENERATED.  DO NOT EDIT MANUALLY.
+
+# Wildcard:
+#*@example.com default._domainkey.example.com
+# Non-wildcard:
+#example.com default._domainkey.example.com

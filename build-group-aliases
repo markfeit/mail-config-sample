@@ -1,0 +1,55 @@
+#!/usr/bin/perl -w
+#
+# group-aliases - Build aliases from system group memberships
+#
+my $id_string = '__ID_STRING__'; 
+
+use strict;
+use Sys::Hostname;
+
+use Time::localtime;
+
+
+my %users;
+
+my @entry;
+
+while ( @entry = getpwent )
+{
+
+    my ($name, $passwd, $uid, $gid, $quota, $comment, $gcos, $home,
+	$shell) = @entry;
+
+    # Only include users who have home directories that live in /home*
+
+    $users{$name} = 1 if $home =~ m|^/home.*/$name$|;
+}
+
+
+my $hostname = hostname();
+my $gen_info = "# Generated for $ENV{USER}\@$hostname\n"
+    . "# on " . ctime(time) . "# by $id_string\n#";
+print <<EOF
+#
+# Mail Aliases from System Groups
+#
+# THIS FILE IS AUTOMAGICALLY GENERATED -- DO NOT EDIT
+#
+$gen_info
+EOF
+    ;
+
+
+while ( @entry = getgrent )
+{
+    my ($name, $pw, $gid, $members) = @entry;
+
+    next if $name eq 'root';
+
+    my @members = sort grep { exists $users{$_} } split /\s+/, $members;
+    next unless @members;
+
+    print "$name: ", (join ", ", @members), "\n";
+}
+
+

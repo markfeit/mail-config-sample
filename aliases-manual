@@ -1,0 +1,15 @@
+#
+# Manually-maintained mail aliases
+#
+
+# Basic system aliases -- these MUST be present.
+mailer-daemon:	postmaster
+postmaster:	root
+
+# System Head Honchos
+root:		__SOME_USER__
+
+# System-ish redirections
+
+abuse:		root
+bit-bucket:	/dev/null

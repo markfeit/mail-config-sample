@@ -1,0 +1,34 @@
+#
+# Sendmail access list
+#
+
+localhost			RELAY
+localhost.localdomain		RELAY
+
+#
+# Member domains
+#
+
+# My stuff
+__DOMAIN1__			RELAY
+__DOMAIN2__			RELAY
+__DOMAIN3__			RELAY
+__DOMAIN4__			RELAY
+
+# Docker containers
+Connect:10.88			RELAY
+ClientRate:10.88		0
+
+
+# Allow relaying if client presents a certificate signed by us:
+# CertIssuer:/C=US/ST=Florida/L=Miami/O=Cooperative+20Shared+20Server/OU=Corporate/CN=__SERVER__.__DOMAIN1__/emailAddress=security@__DOMAIN1__	RELAY
+
+# TLS clients have to encrypt.
+TLS_Clt				ENCR:128
+
+# Rate throttling
+ClientRate: 127.0.0.1			0
+ClientRate: __SERVER__.__DOMAIN1__	0
+
+# This is a large number so the outbound MX can send us bounces for <mailing list>.
+ClientRate:                             500

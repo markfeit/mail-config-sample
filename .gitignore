@@ -1,0 +1,12 @@
+*.db
+aliases
+aliases-unsifted
+dkim/KeyTable
+dkim/SigningTable
+dkim/*.raw
+genericstable
+revoke.crl
+sendmail.cf
+submit.cf
+userdb
+*~
